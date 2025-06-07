@@ -18,6 +18,13 @@ Sugerimos o uso das seguintes ferramentas acessíveis: [FullCalendar](https://fu
 
 << Coloque aqui uma breve explicação da implementação feita nessa etapa>>
 
+Implementei um calendário, utilizando o FullCalendar, em que o usuário pode interagir. O propósito é o usuário marcar no calendário quando ele quer assistir a determinado filme.
+
 <<  COLOQUE A IMAGEM TELA 1 AQUI >>
 
+<img src="public/assets/img/print-calendario1.png" alt="Print do calendário">
+
 <<  COLOQUE A IMAGEM TELA 2 AQUI >>
+
+<img src="public/assets/img/print-calendario2.png" alt="Print do calendário">
+

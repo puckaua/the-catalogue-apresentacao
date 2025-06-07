@@ -7,15 +7,16 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
-    <script src="assets/scripts/app.js"></script>  
-    <!-- FullCalendar CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.css" rel="stylesheet">
 
     <!-- jQuery (necessário para o FullCalendar) -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <!-- FullCalendar JS -->
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@3.2.0/dist/fullcalendar.min.js"></script>
+    <!-- FullCalendar v6 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+
+    <!-- FullCalendar v6 JS (formato global: necessário para usar `FullCalendar.Calendar`) -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
 </head>
 <body>
   <header class="header">
@@ -179,8 +180,13 @@
       </div>
     </section>
 
-    <!--<h1>Calendário de Eventos</h1>
-    <div id="calendar"></div>-->
+    <div style="width: 100%; display: flex; justify-content: center; margin: 0.1rem 0; margin-top: 8vh;">
+      <hr style="width: 80%; max-width: 900px; border: 2px solid rgb(81,0,0);">
+    </div>
+
+    <h1 style="text-align: center; margin-top: 5vh; font-family: 'Times New Roman', Times, serif;">Defina quando vai assistir a cada filme!</h1>
+    <div id="calendar" style="max-width: 800px; margin: 0 auto;"></div>
+
       
   <footer class="footer">
     <div class="container">
@@ -281,6 +287,48 @@
         });
       
 </script>
+
+<script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const eventos = [
+          
+        ];
+
+        const calendarEl = document.getElementById('calendar');
+
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+          initialView: 'dayGridMonth',
+          headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay'
+          },
+          events: eventos,
+          dateClick: function (info) {
+            const title = prompt('Informe o título do fime:');
+            if (title) {
+              calendar.addEvent({
+                title: title,
+                start: info.dateStr,
+                allDay: true
+              });
+              localStorage.setItem('title', title);
+              localStorage.setItem('start', info.dateStr);
+              localStorage.setItem('allday', true);
+              
+              alert('Evento adicionado com sucesso.');
+            }
+          },
+          eventClick: function (info) {
+            alert("Data: " + info.event.startStr +
+                  "\nEvento: " + info.event.title +
+                  "\nDescrição: " + (info.event.extendedProps.description || 'Sem descrição'));
+          }
+        });
+
+        calendar.render();
+      });
+  </script>
 
 
 </body>
