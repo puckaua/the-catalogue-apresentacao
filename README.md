@@ -9,10 +9,10 @@ Sugerimos o uso das seguintes ferramentas acessíveis: [FullCalendar](https://fu
 
 ## Informações do trabalho
 
-- Nome:
-- Matricula:
-- Proposta de projeto escolhida:
-- Breve descrição sobre seu projeto:
+- Nome: Kauã Felipe Soares Silva
+- Matricula: 895957
+- Proposta de projeto escolhida: Catálogo de filmes
+- Breve descrição sobre seu projeto: The Catalogue é um catálogo de filmes, faz muito bem o que um catálogo faz: lista filmes.
 
 **Print da tela com a implementação**
 
