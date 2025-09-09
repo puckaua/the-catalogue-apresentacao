@@ -17,14 +17,25 @@
     <!-- FullCalendar v6 JS (formato global: necessário para usar `FullCalendar.Calendar`) -->
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
 
+    <script src="assets/scripts/login.js"></script>
+
+
+
 </head>
 <body>
   <header class="header">
     <h1> <a class="logo" href="index.html">The Catalogue</a></h1>
     <nav>
-        <ul class="menu">
-            <li><a href="cadastro_filmes.html">Cadastrar filme</a></li>
+        <ul class="menu" id="navbar">
+            <li id="loginNav"><a href="indexlogin.html">Login</a></li>
+          
+            <li id="liCad"></li>
             <li><a href="#secao-2">Lista de filmes</a></li>
+            <li id="liFav"></li>
+            <li>
+              <input type="text" id="pesquisaInput" class="form-control" placeholder="Pesquisar filmes...">
+            </li>
+            
         </ul>
     </nav>
   </header>
@@ -86,98 +97,7 @@
     
 
     <section id="secao-2">
-      <div class="row row-cols-1 row-cols-md-4 g-4" id="lista-cards">
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card">
-            <img src="..." class="card-img-top" alt="...">
-            <div class="card-body">
-              <h5 class="card-title">Card title</h5>
-              <p class="card-text">This is a longer card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="row row-cols-1 row-cols-md-4 g-4" id="lista-cards"></div>
     </section>
 
     <div style="width: 100%; display: flex; justify-content: center; margin: 0.1rem 0; margin-top: 8vh;">
@@ -186,6 +106,9 @@
 
     <h1 style="text-align: center; margin-top: 5vh; font-family: 'Times New Roman', Times, serif;">Defina quando vai assistir a cada filme!</h1>
     <div id="calendar" style="max-width: 800px; margin: 0 auto;"></div>
+
+
+    <div id="container-filmes"></div>
 
       
   <footer class="footer">
@@ -217,8 +140,8 @@
             </div>
             <div class="col-12 col-md-6">
               <strong>Aluno: </strong>Kauã Felipe Soares Silva<br>
-              <strong>Curso: </strong>Sistemas de Informação<br>
-              <strong>Turma: </strong>Manhã<br>
+              <strong>Curso: </strong>Desenvolvimento de Sistemas<br>
+              <strong>Turma: </strong>VNA241ATTDS<br>
               &copy; 2025 | Todos os direitos reservados  
               <h5>Redes Sociais</h5>
               <div class="row">
@@ -234,14 +157,14 @@
     </div>
   </footer>
 
-    <script>
+    <script> //script dos cards
       const container = document.getElementById('lista-cards');
       let cards = '';
-      fetch ('http://localhost:3000/filmes')
+      fetch ('http://localhost:3000/filmes') // aqui ele faz uma requisição ao jsonServer, para pegar os filmes que estão em db.json
         .then(res => res.json())
         .then(filmes => {
           let cards = '';
-          for (let i = 0; i < filmes.length; i++){
+          for (let i = 0; i < filmes.length; i++){ // percorre o array de filmes e adiciona cada filme do array a um card, de forma dinamica
             let filme = filmes[i]
             cards += `
               <div class="col">
@@ -249,6 +172,10 @@
                   <img src="${filme.imagem_pincipal}" class="card-img-top" alt="${filme.titulo}">
                   <div class="card-body">
                     <h5 class="card-title">${filme.titulo}</h5>
+                    <button class="botao-favorito" onclick="toggleFavorito(${filme.id}, this)">
+                      ${isFavorito ? '★' : '☆'}
+                    </button>
+
                     <p class="card-text">${filme.descricao}</p>
                     <a href="detalhes.html?id=${filme.id}" class="btn">Ver detalhes</a>
                   </div>
@@ -260,7 +187,7 @@
             });
     </script>
 
-<script>
+<script> // script carrossel
   const carrosselContainer = document.getElementById('carrossel-itens');
   let carrosselHTML = '';
   let ativo = 'active';
@@ -270,7 +197,7 @@
         .then(filmes => {
           for (let i = 0; i < filmes.length; i++){
             let filme = filmes[i]
-            if (filme.destaque) {
+            if (filme.destaque) { // quase a mesma coisa dos cards, só que ele só add ao carrossel se o campo 'destaque' == true
               carrosselHTML += `
                 <div class="carousel-item ${ativo}">
                   <a href="detalhes.html?id=${filme.id}"><img src="${filme.imagem_destaque}" class="d-block w-100" alt="${filme.titulo}" style="height: 600px; object-fit:"></a>
@@ -288,7 +215,7 @@
       
 </script>
 
-<script>
+<script> //script calendário, API full calendar
       document.addEventListener('DOMContentLoaded', function () {
         const eventos = [
           
@@ -330,6 +257,144 @@
       });
   </script>
 
+  <script> // script de verificação de login, para exibição visual 
+      var logado = sessionStorage.getItem('login')
+      console.log(logado);
+        if (!usuarioCorrente.login) { // verifica se o objeto usuarioCorrente do arquivo login.js existe e está logado,
+        //  caso não esteja:
+          let visualLogin = '';
+          visualLogin = `<a href="indexlogin.html">Login</a>` // aparece o botão de fazer login na nav bar
 
+          document.getElementById("loginNav").innerHTML = visualLogin;
+
+        }
+        else {
+          // caso esteja:
+          let visualLogin = '';
+          visualLogin = `<a href="indexlogin.html">Logout</a>` // adiciona o botão de fazer logout
+
+          document.getElementById("loginNav").innerHTML = visualLogin;
+
+          let visualFav = '';
+          visualFav = `<a href="favoritos.html">Favoritos</a>`
+
+          document.getElementById("liFav").innerHTML = visualFav;
+
+          if (usuarioCorrente.admin){
+            let visualCadastrarFilmes = '';
+            visualCadastrarFilmes = `<a href="cadastro_filmes.html">Cadastrar filme</a>`
+
+            document.getElementById("liCad").innerHTML = visualCadastrarFilmes;
+          }
+
+
+
+        }
+  </script>
+
+
+  <script>
+function renderizaFavoritos(filtro = '') {
+    const container = document.getElementById('lista-cards');
+    if (!container) {
+        console.error('Elemento #lista-cards não encontrado!');
+        return;
+    }
+
+    fetch('http://localhost:3000/filmes')
+        .then(res => res.json())
+        .then(filmes => {
+            let cards = '';
+            filmes
+              .filter(filme => filme.titulo.toLowerCase().includes(filtro.toLowerCase()))
+              .forEach(filme => {
+                const isFavorito = (usuarioCorrente.favoritos || []).includes(filme.id);
+                cards += `
+                    <div class="col">
+                        <div class="card h-100" data-id="${filme.id}">
+                            <img src="${filme.imagem_pincipal}" class="card-img-top" alt="${filme.titulo}">
+                            <div class="card-body">
+                                <h5 class="card-title">${filme.titulo}</h5>
+                                <button class="botao-favorito" onclick="toggleFavorito(${filme.id}, this)">
+                                    ${isFavorito ? '★' : '☆'}
+                                </button>
+                                <p class="card-text">${filme.descricao}</p>
+                                <a href="detalhes.html?id=${filme.id}" class="btn">Ver detalhes</a>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+
+            container.innerHTML = cards || '<p class="text-center">Nenhum filme encontrado.</p>';
+        })
+        .catch(err => {
+            console.error('Erro ao carregar filmes:', err);
+            container.innerHTML = '<p>Erro ao carregar os filmes.</p>';
+        });
+}
+
+document.getElementById('pesquisaInput').addEventListener('input', function () {
+    const valorBusca = this.value;
+    renderizaFavoritos(valorBusca);
+});
+
+window.onload = () => {
+    renderizaFavoritos();
+};
+
+  </script>
+<script>
+  function toggleFavorito(filmeId, botao) {
+    const usuarioCorrenteJSON = sessionStorage.getItem('usuarioCorrente');
+    if (!usuarioCorrenteJSON) {
+        alert("Você precisa estar logado para favoritar filmes.");
+        return;
+    }
+
+    const usuarioCorrente = JSON.parse(usuarioCorrenteJSON);
+    let favoritos = usuarioCorrente.favoritos || [];
+
+    let filmeIdNum = Number(filmeId);
+    const index = favoritos.indexOf(filmeIdNum);
+
+    if (index > -1) {
+        favoritos.splice(index, 1); // remover
+    } else {
+        favoritos.push(filmeIdNum); // adicionar
+    }
+
+    // Atualiza localmente
+    usuarioCorrente.favoritos = favoritos;
+    sessionStorage.setItem('usuarioCorrente', JSON.stringify(usuarioCorrente));
+
+    // Atualiza o botão visualmente (usa o botão passado)
+    if (botao) {
+        botao.textContent = favoritos.includes(filmeIdNum) ? '★' : '☆';
+    }
+
+    /* // Atualiza o botão da estrela visualmente
+    const btn = document.querySelector(`[data-id="${filmeId}"] .botao-favorito`);
+    if (btn) {
+        btn.textContent = favoritos.includes(filmeId) ? '★' : '☆';
+    }*/
+
+    // Atualiza no JSON Server
+    fetch(`http://localhost:3000/usuarios/${usuarioCorrente.id}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ favoritos: favoritos }),
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log("Favoritos atualizados no servidor:", data);
+    })
+    .catch(err => {
+        console.error("Erro ao atualizar favoritos:", err);
+    });
+}
+
+</script>
 </body>
 </html>
